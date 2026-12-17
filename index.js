@@ -5,9 +5,9 @@ let isModalOpen = false;
 let contrastToggle = false;
 
 function toggleContrast() {
-  contrastToggle = !contrastToggle();
+  contrastToggle = !contrastToggle;
   if (contrastToggle) {
-    document.body.classList += " dark-theme";
+    document.body.classList.add ("dark-theme");
   } else {
     document.body.classList.remove("dark-theme");
   }
