@@ -26,6 +26,39 @@ button {
 
 section {
   background-color: rgb(245, 245, 245);
+  transition: all 300ms ease;
+}
+
+input, textarea {
+  width: 100%;
+  background-color: #242424;
+  color: white;
+  outline: none;
+  border: 3px solid #c0c4cc;
+  border-top: none;
+  border-right: none;
+  border-left: none;
+  height: 40px;
+  transition: all 300ms ease;
+}
+
+textarea {
+  resize: vertical;
+  height: 100px;
+  margin-top: 8px;
+}
+
+input:hover, textarea:hover{
+  border-color: white;
+}
+
+input:focus, textarea:focus{
+  border-color: #f06449;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
 }
 
 .container {
@@ -41,6 +74,7 @@ section {
 }
 
 .click {
+  cursor: pointer;
   transition: all 300ms ease;
 }
 
@@ -89,6 +123,54 @@ title--secondary,
 
 .link__hover-effect--black:after {
   background-color: black;
+}
+
+nav, 
+.scroll, 
+.header {
+  opacity: 1;
+  visibility: visible;
+  transition: all 600ms 800ms;
+}
+
+.modal--open nav, 
+.modal--open .scroll, 
+.modal--open .header {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 400ms;
+}
+
+.dark-theme .title,
+.dark-theme .section__title,
+.dark-theme .section__sub-title,
+.dark-theme .nav__link--anchor,
+.dark-theme .fa-adjust,
+.dark-theme .header__para 
+{
+  color: white;
+}
+
+.dark-theme {
+  background-color: #242424;
+}
+
+.dark-theme #personal-logo {
+  filter: none;
+}
+
+.dark-theme .scroll__icon {
+  background-color: white;
+}
+
+.dark-theme .scroll__icon:after, 
+.dark-theme .link__hover-effect--black:after {
+  background-color: white;
+}
+
+.dark-theme .mail__btn{
+  background-color: white;
+  color: #242424;
 }
 
 /* LANDING PAGE */
@@ -226,22 +308,38 @@ nav {
   width: 90%;
   max-width: 1100px;
   height: 700px;
-  box-shadow: 0 20px 80px 0 rgba(0, 0, 0, 0.45);
   border-radius: 20px;
   overflow: hidden;
   display: flex;
+  visibility: hidden;
+  z-index: -1;
+  transition: visibility 1s, z-index 1s, box-shadow 0.5s ease;
 }
+
+.modal--open .modal {
+  z-index: 60;
+  box-shadow: 0 20px 80px 0 rgba(0, 0, 0, 0.45);
+  visibility: visible;
+}
+
 
 .modal__half {
   width: 50%;
   padding: 40px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  transition: all 300ms ease-in;
+}
+
+.modal--open .modal__about, .modal--open .modal--contact {
+  transform: translateX(0%);
 }
 
 .modal__about {
   background-color: rgb(245, 245, 245);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  transform: translateX(-110%);
 }
 
 .modal__languages {
@@ -283,6 +381,7 @@ nav {
 .modal__contact {
   background-color: #242424;
   color: white;
+  transform: translateX(110%);
 }
 
 .modal__title {
@@ -291,11 +390,94 @@ nav {
 
 .modal__sub-title {
   margin: 12px 0 24px 0;
+  font-size: 14px;
 }
 
 .modal__para {
   margin-bottom: 12px;
   line-height: 1.75;
+}
+
+.form__item {
+margin-bottom: 20px;
+}
+
+.form__submit {
+  background-color: #f06449;
+  border: 2px solid #f06449;
+  color: white;
+  font-weight: 700;
+  width: 100%;
+  max-width: 240px;
+  padding: 12px 24px;
+  font-size: 20px;
+  transition: all 300ms ease;
+}
+
+.form__submit:hover{
+  border-color: white;
+  background-color: transparent;
+}
+
+.form__submit:active{
+  border-color: #f06449;
+  color: #f06449;
+}
+
+.modal__overlay{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+   z-index: -1;
+}
+
+.modal__overlay--loading {
+  background-color: #242424;
+  font-size: 80px;
+ 
+}
+
+.modal__overlay--success{
+background-color: #4bb543;
+font-size: 40px;
+font-weight: 700;
+text-align: center;
+padding: 28px;
+}
+
+.modal__overlay--visable {
+  z-index: 1;
+  display: flex;
+}
+
+
+.fa-spinner {
+ animation: spinner 750ms infinite;
+}
+
+@keyframes spinner {
+0%{
+  transform: rotate(0);
+}
+
+100% {
+  transform: rotate(360deg);
+}
+
+}
+
+.modal__exit {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: white;
+  font-size: 36px;
+  z-index: 100;
 }
 
 /* PROJECTS */

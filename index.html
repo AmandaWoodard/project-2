@@ -6,7 +6,19 @@
   <title>Amanda Woodard</title>
   <link rel="stylesheet" href="style.css">
   <script src="http://kit.fontawesome.com/4477d1ec91.js" crossorigin="anonymous"></script>
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js">
+</script>
+<script src="index.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "Z-ipbkr9YUjhVM_tb",
+      });
+   })();
+</script>
 </head>
+
 <body>
   <section id="landing-page">
     <nav>
@@ -28,14 +40,14 @@
           link__hover-effect--black"
           >Projects</a>
         </li>
-        <li class="nav__link">
+        <li class="nav__link" onclick="toggleModal()">
           <a href="#"class=
           "nav__link--anchor
           link__hover-effect
           link__hover-effect--black"
           >Contact</a>
         </li>
-        <li class="nav__link click">
+        <li class="nav__link click" onclick="toggleContrast">
           <a href="#"class=
           "nav__link--anchor
           link__hover-effect
@@ -51,7 +63,7 @@
         <h1 class="title purple">I'm Amanda</h1>
         <p class="header__para">I'm a <b class="purple">Frontend Software Engineer</b> with a passion for creating engaging web experiences.  
           <br>
-          Here is more <b class="purple">about me</b>.
+          Here is more <b class="purple click" onclick="toggleModal()">about me</b>.
         </p>
         <div class="social__list">
           <a href="http://google.com" target="_blank" class="social__link click"><i class="fab fa-linkedin-in"></i>
@@ -63,14 +75,14 @@
         </div>
       </div>
     </header>
-   <button class="mail__btn click">
+   <button class="mail__btn click" onclick="toggleModal()">
         <i class="fas fa-envelope"></i>
   </button>
   <a href="#projects" class="scroll">
     <div class="scroll__icon click"></div>
   </a>
 <div class="modal">
-  <div class="modal__half__about">
+  <div class="modal__half modal__about">
     <h3 class="modal__title modal__title--about">Here is a bit about me!</h3>
     <h4 class="modal__sub-title modal__sub-title--about">Frontend Software Engineer</h4>
     <p class="modal__para">
@@ -96,17 +108,34 @@
       </figure>
     </div>
   </div>
-  <div class="modal__half__contact">
+  <div class="modal__half modal__contact">
+    <i class="fas fa-times modal__exit click" onclick="toggleModal()"></i>
     <h3 class="modal__title modal__title--contact">Get in touch!</h3>
-    <p class="modal__para">
-      I am always open to discussing new opportunities or potential collaborations.
-    </p>
-  </div>
-  <div class="modal__half__contact">Get in touch!</div>
-
+    <h4 class="modal__sub-title modal__sub-title--contact">I am always open to discussing new opportunities or potential collaborations.</h4>
+    <form id="contact__form" onsubmit="contact(event)">
+      <div class="form__item">
+        <label class=form__item--label >Name</label>
+        <input class="input" name="user_name" type="text" required><input>
+      </div>
+      <div class="form__item">
+        <label class=form__item--label >Email</label>
+        <input class="input" name="user_email" type="email" required></input>
+      </div>
+      <div class="form__item">
+        <label class=form__item--label >Message</label>
+        <textarea class="input" name="message" type="text" required></textarea>
+      </div>
+      <button id="contact__submit" class="form__submit">Send it my way</button>
+    </form>
+<div class="modal__overlay modal__overlay--loading">
+  <i class="fas fa-spinner"></i>
 </div>
-
-  </section>
+<div class="modal__overlay modal__overlay--success">
+  Thanks for the message, looking forward to speaking to you soon!
+</div>
+  </div>
+</div>
+ </section>
   <section id="projects">
     <div class="container">
       <div class="row">
@@ -171,7 +200,7 @@
       </a>
     </div>
     <div class="footer__copyright">
-      <p>© Made byAmanda Woodard. .</p>
+      <p>© Made by Amanda Woodard.</p>
     </div>
   </div>
     </div>
